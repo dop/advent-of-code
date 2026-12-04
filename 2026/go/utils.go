@@ -49,6 +49,9 @@ func GetDayInput(year, day int) ([]byte, error) {
 	f, err := os.Open(path)
 	if err != nil {
 		if errors.Is(err, fs.ErrNotExist) {
+			if err := os.MkdirAll("inputs", 0770); err != nil {
+				return nil, fmt.Errorf("cannot create inputs dir: %v", err)
+			}
 			input, err := FetchDayInput(year, day)
 			if err != nil {
 				return nil, fmt.Errorf("unable to fetch input for year %d day %d: %v", year, day, err)
